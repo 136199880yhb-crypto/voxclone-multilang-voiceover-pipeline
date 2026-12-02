@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxClone Multilingual Voiceover Pipeline: Parameter Reference for Localized Short-Form Video</title>
+<meta name="description" content="A reusable parameter reference for multilingual voiceover production on VoxClone (web666.cc): language maps, voice settings, text segment schemas, asset naming, QA gates and FAQ for localized short-form video.">
+<link rel="canonical" href="https://136199880yhb-crypto.github.io/voxclone-multilang-voiceover-pipeline/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VoxClone Multilingual Voiceover Pipeline: Parameter Reference">
+<meta property="og:description" content="Language maps, voice settings, segment schemas and QA gates for localized short-form video, built on VoxClone at web666.cc.">
+<meta property="og:url" content="https://136199880yhb-crypto.github.io/voxclone-multilang-voiceover-pipeline/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "VoxClone Multilingual Voiceover Pipeline",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Web",
+   "description": "A structured multilingual voiceover pipeline for short-form video localization built on VoxClone (web666.cc): language parameter maps, text segment schemas, asset naming conventions, QA gates and FFmpeg muxing.",
+   "url": "https://136199880yhb-crypto.github.io/voxclone-multilang-voiceover-pipeline/",
+   "codeRepository": "https://github.com/136199880yhb-crypto/voxclone-multilang-voiceover-pipeline",
+   "sameAs": [
+    "https://web666.cc"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "318 voices and 142 language accents",
+    "Five pause levels and thirteen voice actions",
+    "No sign-up, no API key, commercial use permitted",
+    "Deterministic asset naming for batch renders"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "VoxClone Voiceover Pipeline Reference",
+   "url": "https://136199880yhb-crypto.github.io/voxclone-multilang-voiceover-pipeline/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Reference",
+     "item": "https://136199880yhb-crypto.github.io/voxclone-multilang-voiceover-pipeline/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I keep the same voice across five languages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start from one approved voice profile per language, store the voice id and accent code in a per-locale parameter map, and never swap voices between revisions of the same campaign asset."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my 15-second script turn into a 27-second voiceover?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "German and Spanish typically expand 25 to 35 percent over English. Reserve length at the script stage by measuring a timed read per locale before you record, then trim segments instead of speeding up the render."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a browser-based text-to-speech tool handle batch production?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. VoxClone at web666.cc exposes 318 voices, 142 language accents and five pause levels, needs no API key and allows commercial use, which makes it usable as a synthesis node in a CI job."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What naming convention should localized audio assets use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use campaign_locale_segment_voice_revision, for example summer_es-MX_s001_voiceA_v01. It keeps every rendered take traceable back to script segment, voice and revision."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I stop subtitles from drifting after a voiceover change?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Re-time SRT cues from the new audio rather than scaling old timings. Build cues from segment boundaries produced by the same split used for synthesis."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a per-language pause setting really necessary?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Clause boundaries differ by language; five discrete pause levels let you match Japanese or German rhythm without editing the script per market."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the minimum QA gate before publishing a localized cut?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Four checks: duration within tolerance, loudness normalized, cue timings rebuilt, and one human listen per locale for pronunciation of brand terms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this pipeline replace a human voice actor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It replaces repeat recording for iteration and volume. Brand campaigns, legal reads and emotional performance still benefit from a human take."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+:root{--ink:#111;--mut:#5b6470;--line:#e6e8ec;--bg:#fff;--accent:#1a73e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}
+h2{font-size:21px;margin:40px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:10px 0}
+.lede{color:var(--mut);font-size:15px}
+nav.toc{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:26px 0;font-size:14px}
+nav.toc a{color:var(--accent);text-decoration:none;margin-right:14px;display:inline-block}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f7f8fa}
+pre{background:#0f172a;color:#e6edf3;padding:14px 16px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cta{margin:34px 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd}
+.cta a{display:inline-block;margin-right:16px;color:var(--accent);font-weight:600;text-decoration:none}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+ul li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>VoxClone Multilingual Voiceover Pipeline</h1>
+<p class="lede">A reusable parameter reference for localized short-form video, built on VoxClone at <a href="https://web666.cc">web666.cc</a>.</p>
+<p>This page is the human-readable companion to the repository <a href="https://github.com/136199880yhb-crypto/voxclone-multilang-voiceover-pipeline">voxclone-multilang-voiceover-pipeline</a>. It documents what each locale setting does, which values survive a batch render, and where localized audio usually breaks.</p>
+<div class="cta">
+<a href="https://web666.cc">Open VoxClone on web666.cc</a>
+<a href="https://github.com/136199880yhb-crypto/voxclone-multilang-voiceover-pipeline">Repository</a>
+<a href="sitemap.xml">Sitemap</a>
+</div>
+<h1 id="voxclone-multilingual-voiceover-pipeline-a-reusable-parameter-reference-for-localized-short-form-video">VoxClone Multilingual Voiceover Pipeline: A Reusable Parameter Reference for Localized Short-Form Video</h1>
+<p>This repository documents a structured multilingual voiceover pipeline powered by VoxClone, a browser-based text-to-speech engine for producing localized audio assets.
+It helps independent developers and small content teams standardize language-specific voice settings, pronunciation metadata, text segmentation, and production handoffs.
+The workflow is designed for teams localizing TikTok, YouTube Shorts, and Instagram Reels without building a custom TTS backend or managing API credentials.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li>
+<ol>
+<li>Project Overview</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Why a Parameter Reference Matters</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Language Configuration Reference</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Voice Parameter Mapping</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Text Segment Schema</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Pipeline Configuration</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Python Validation Example</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Asset Naming and Handoff Rules</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Quality Gates</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>Frequently Asked Questions</li>
+</ol>
+</li>
+</ul>
+<h2 id="1-project-overview">1. Project Overview</h2>
+<p>Multilingual voiceover production is not simply a matter of replacing one language with another. A sentence that sounds natural in English may require a different segmentation strategy in Japanese, Spanish, or German. Directly reusing the original voice settings can also produce inconsistent pacing and delivery.</p>
+<p>This repository provides a reusable configuration layer for that problem.</p>
+<p>The pipeline organizes production into five independent data groups:</p>
+<ul>
+<li>
+<p>Language and locale metadata.</p>
+</li>
+<li>
+<p>Text segmentation and pronunciation instructions.</p>
+</li>
+<li>
+<p>TTS voice and delivery parameters.</p>
+</li>
+<li>
+<p>Audio asset naming and version tracking.</p>
+</li>
+<li>
+<p>Validation and final media integration.</p>
+</li>
+</ul>
+<p>VoxClone is the synthesis engine used by this workflow. Its browser interface is available at https://web666.cc, where users can generate speech from text and prepare MP3 voiceover assets.</p>
+<p>The documented VoxClone capabilities include:</p>
+<ul>
+<li>
+<p>318 preset voices.</p>
+</li>
+<li>
+<p>142 language and accent options.</p>
+</li>
+<li>
+<p>747 real voice samples.</p>
+</li>
+<li>
+<p>Five pause levels.</p>
+</li>
+<li>
+<p>Thirteen expressive voice actions.</p>
+</li>
+<li>
+<p>No registration or API key required.</p>
+</li>
+<li>
+<p>Commercial use permitted.</p>
+</li>
+</ul>
+<p>The repository does not assume that every language should use identical delivery settings. Instead, it separates language metadata from synthesis parameters so teams can maintain their own tested configurations.</p>
+<h2 id="2-why-a-parameter-reference-matters">2. Why a Parameter Reference Matters</h2>
+<p>A multilingual project often contains several versions of the same message, but those versions do not necessarily share the same linguistic structure.</p>
+<p>Consider a short promotional sentence:</p>
+<ul>
+<li>
+<p>English may use a compact subject-verb structure.</p>
+</li>
+<li>
+<p>German may require a longer compound expression.</p>
+</li>
+<li>
+<p>Japanese may need different sentence boundaries for natural spoken rhythm.</p>
+</li>
+<li>
+<p>Spanish may require more careful treatment of sentence stress and regional vocabulary.</p>
+</li>
+</ul>
+<p>If all versions inherit the same segment boundaries and delivery assumptions, the output becomes difficult to maintain.</p>
+<p>This repository treats voiceover settings as explicit production data rather than undocumented interface choices.</p>
+<p>A useful configuration should answer four questions:</p>
+<ul>
+<li>
+<p>Which language and accent does this segment target?</p>
+</li>
+<li>
+<p>Which voice profile should synthesize it?</p>
+</li>
+<li>
+<p>How should pauses and expressive actions be applied?</p>
+</li>
+<li>
+<p>Which checks must pass before the MP3 enters the editing timeline?</p>
+</li>
+</ul>
+<p>The parameter reference is intended to be adapted through real listening tests. It is not a claim that one preset works equally well for every speaker, language, or campaign.</p>
+<h2 id="3-language-configuration-reference">3. Language Configuration Reference</h2>
+<p>The following table is a practical locale registry for short-form localization. Locale identifiers are organizational labels, not a claim that every regional variant has a dedicated engine model.</p>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Locale ID</th>
+<th>Accent selection</th>
+<th>Segmentation consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English</td>
+<td>en-US</td>
+<td>US English</td>
+<td>Preserve contractions and natural sentence stress</td>
+</tr>
+<tr>
+<td>English</td>
+<td>en-GB</td>
+<td>British English</td>
+<td>Review vocabulary and pronunciation differences</td>
+</tr>
+<tr>
+<td>Spanish</td>
+<td>es-ES</td>
+<td>European Spanish</td>
+<td>Check regional vocabulary and sentence rhythm</td>
+</tr>
+<tr>
+<td>Spanish</td>
+<td>es-MX</td>
+<td>Mexican Spanish</td>
+<td>Avoid assuming European pronunciation</td>
+</tr>
+<tr>
+<td>French</td>
+<td>fr-FR</td>
+<td>Metropolitan French</td>
+<td>Review liaison and phrase boundaries</td>
+</tr>
+<tr>
+<td>German</td>
+<td>de-DE</td>
+<td>Standard German</td>
+<td>Watch compound words and long clauses</td>
+</tr>
+<tr>
+<td>Portuguese</td>
+<td>pt-BR</td>
+<td>Brazilian Portuguese</td>
+<td>Check regional expressions and syllable flow</td>
+</tr>
+<tr>
+<td>Japanese</td>
+<td>ja-JP</td>
+<td>Japanese</td>
+<td>Use meaningful phrase boundaries</td>
+</tr>
+<tr>
+<td>Korean</td>
+<td>ko-KR</td>
+<td>Korean</td>
+<td>Review spacing and sentence-final delivery</td>
+</tr>
+<tr>
+<td>Italian</td>
+<td>it-IT</td>
+<td>Italian</td>
+<td>Preserve natural phrase grouping</td>
+</tr>
+<tr>
+<td>Arabic</td>
+<td>ar</td>
+<td>Selected Arabic accent</td>
+<td>Validate script direction and pronunciation</td>
+</tr>
+<tr>
+<td>Hindi</td>
+<td>hi-IN</td>
+<td>Indian Hindi</td>
+<td>Review borrowed vocabulary and names</td>
+</tr>
+<tr>
+<td>A locale should be stored separately from the display name of a voice. This prevents a voice selection from silently changing the intended target market.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>For every language variant, maintain:</p>
+<ul>
+<li>
+<p>language_code: the internal locale identifier.</p>
+</li>
+<li>
+<p>language_name: a readable language label.</p>
+</li>
+<li>
+<p>accent_label: the selected accent description.</p>
+</li>
+<li>
+<p>voice_id: the actual voice selected in the synthesis interface.</p>
+</li>
+<li>
+<p>review_status: whether a native or qualified reviewer has approved the output.</p>
+</li>
+</ul>
+<p>Do not automatically treat two accents of the same language as interchangeable. A language match is not necessarily a market match.</p>
+<h2 id="4-voice-parameter-mapping">4. Voice Parameter Mapping</h2>
+<p>A useful parameter dictionary distinguishes between engine settings, production instructions, and validation rules.</p>
+<p>The mapping below is a configuration convention for this repository. It is not an undocumented VoxClone API specification.</p>
+<table>
+<thead>
+<tr>
+<th>Internal field</th>
+<th>Suggested value or range</th>
+<th>Purpose</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>voice_id</td>
+<td>Selected preset or cloned voice</td>
+<td>Speaker identity</td>
+<td>Confirm voice selection</td>
+</tr>
+<tr>
+<td>cfg</td>
+<td>1.5–2.5</td>
+<td>Configuration guidance</td>
+<td>Record the tested value</td>
+</tr>
+<tr>
+<td>inference_steps</td>
+<td>10 recommended</td>
+<td>Synthesis detail setting</td>
+<td>Keep consistent within a test</td>
+</tr>
+<tr>
+<td>pause_level</td>
+<td>1–5</td>
+<td>Pause intensity</td>
+<td>Listen for unnatural gaps</td>
+</tr>
+<tr>
+<td>voice_action</td>
+<td>One of 13 available actions</td>
+<td>Expressive delivery</td>
+<td>Check contextual suitability</td>
+</tr>
+<tr>
+<td>text_normalization</td>
+<td>Enabled when appropriate</td>
+<td>Normalize written forms</td>
+<td>Review numbers and abbreviations</td>
+</tr>
+<tr>
+<td>reference_denoise</td>
+<td>Enabled when appropriate</td>
+<td>Reduce noise in reference audio</td>
+<td>Compare against original</td>
+</tr>
+<tr>
+<td>output_format</td>
+<td>MP3</td>
+<td>Audio delivery format</td>
+<td>Verify file extension</td>
+</tr>
+<tr>
+<td>sample_review</td>
+<td>Required</td>
+<td>Human listening assessment</td>
+<td>Pass or revise</td>
+</tr>
+</tbody>
+</table>
+<h3 id="choosing-parameters-without-overfitting">Choosing parameters without overfitting</h3>
+<p>Three rules make this reference easier to maintain:</p>
+<p>First, keep speaker identity stable. Do not change the selected voice merely because a translated sentence is longer. Adjust the text and delivery instructions before changing the speaker.</p>
+<p>Second, treat pause level as a linguistic choice. A dramatic pause that works in an English product teaser may sound unnatural in a Japanese instructional clip. Start with a neutral setting and test alternatives.</p>
+<p>Third, use expressive actions selectively. Not every sentence needs an emotional treatment. A factual explanation usually benefits from controlled delivery, while a short promotional hook may justify a more expressive action.</p>
+<p>The objective is not to maximize expressiveness. It is to preserve the intended meaning and listening experience.</p>
+<h2 id="5-text-segment-schema">5. Text Segment Schema</h2>
+<p>Each segment should represent one independently reviewable voiceover unit.</p>
+<p>Recommended fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>segment_id</td>
+<td>String</td>
+<td>Unique segment identifier</td>
+</tr>
+<tr>
+<td>source_text</td>
+<td>String</td>
+<td>Original approved script</td>
+</tr>
+<tr>
+<td>localized_text</td>
+<td>String</td>
+<td>Translated and reviewed text</td>
+</tr>
+<tr>
+<td>language_code</td>
+<td>String</td>
+<td>Target locale</td>
+</tr>
+<tr>
+<td>voice_id</td>
+<td>String</td>
+<td>Selected speaker</td>
+</tr>
+<tr>
+<td>pause_level</td>
+<td>Integer</td>
+<td>Pause setting from 1 to 5</td>
+</tr>
+<tr>
+<td>voice_action</td>
+<td>String</td>
+<td>Expressive instruction</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td>Integer</td>
+<td>Playback order</td>
+</tr>
+<tr>
+<td>status</td>
+<td>String</td>
+<td>Draft, approved, or rejected</td>
+</tr>
+<tr>
+<td>Keep translation approval separate from audio approval. A grammatically correct translation can still produce awkward spoken delivery.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A segment should not be marked ready merely because synthesis completed successfully.</p>
+<h2 id="6-pipeline-configuration">6. Pipeline Configuration</h2>
+<p>The following JSON example illustrates how a project can store its language variants and synthesis instructions.</p>
+<p>It is a repository-side configuration file, not a payload to send to a remote API.</p>
+<pre><code>JSON
+{
+  &quot;project&quot;: &quot;summer_campaign&quot;,
+  &quot;engine&quot;: &quot;VoxClone&quot;,
+  &quot;output_format&quot;: &quot;mp3&quot;,
+  &quot;source_language&quot;: &quot;en-US&quot;,
+  &quot;variants&quot;: [
+    {
+      &quot;language_code&quot;: &quot;es-MX&quot;,
+      &quot;voice_id&quot;: &quot;selected_spanish_voice&quot;,
+      &quot;pause_level&quot;: 2,
+      &quot;voice_action&quot;: &quot;conversational&quot;,
+      &quot;cfg&quot;: 2.0,
+      &quot;inference_steps&quot;: 10,
+      &quot;text_normalization&quot;: true,
+      &quot;reference_denoise&quot;: false
+    },
+    {
+      &quot;language_code&quot;: &quot;ja-JP&quot;,
+      &quot;voice_id&quot;: &quot;selected_japanese_voice&quot;,
+      &quot;pause_level&quot;: 3,
+      &quot;voice_action&quot;: &quot;neutral&quot;,
+      &quot;cfg&quot;: 2.0,
+      &quot;inference_steps&quot;: 10,
+      &quot;text_normalization&quot;: true,
+      &quot;reference_denoise&quot;: false
+    }
+  ],
+  &quot;segments&quot;: [
+    {
+      &quot;segment_id&quot;: &quot;s001&quot;,
+      &quot;sequence&quot;: 1,
+      &quot;source_text&quot;: &quot;Discover a simpler way to work.&quot;,
+      &quot;localized_text&quot;: &quot;Approved localized text&quot;,
+      &quot;status&quot;: &quot;approved&quot;
+    }
+  ]
+}
+</code></pre>
+<p>The values above are starting configuration examples. Replace voice identifiers and expressive-action labels with the actual selections available in the VoxClone interface.</p>
+<p>VoxClone is accessed through its browser interface rather than through an assumed public API endpoint. Open https://web666.cc to select a voice, enter localized text, adjust available synthesis controls, and export MP3 audio. No account registration or API key is required.</p>
+<p>The configuration file preserves production decisions independently of the browser session.</p>
+<h2 id="7-python-validation-example">7. Python Validation Example</h2>
+<p>The following script checks basic configuration consistency before a production run. It does not call VoxClone or pretend that a browser-based tool exposes an API.</p>
+<pre><code>Python
+
+import json
+from pathlib import Path
+
+
+CONFIG_PATH = Path(&quot;config/project.json&quot;)
+
+
+def validate_project(config):
+    errors = []
+
+
+    if config.get(&quot;engine&quot;) != &quot;VoxClone&quot;:
+        errors.append(&quot;Unexpected synthesis engine.&quot;)
+
+
+    if config.get(&quot;output_format&quot;) != &quot;mp3&quot;:
+        errors.append(&quot;Only MP3 output is configured.&quot;)
+
+
+    variants = config.get(&quot;variants&quot;, [])
+    if not variants:
+        errors.append(&quot;At least one language variant is required.&quot;)
+
+
+    language_codes = set()
+
+
+    for variant in variants:
+        code = variant.get(&quot;language_code&quot;)
+        if not code or code in language_codes:
+            errors.append(f&quot;Missing or duplicate language code: {code}&quot;)
+        language_codes.add(code)
+
+
+        pause = variant.get(&quot;pause_level&quot;)
+        if not isinstance(pause, int) or not 1 &lt;= pause &lt;= 5:
+            errors.append(f&quot;Invalid pause level for {code}&quot;)
+
+
+        cfg = variant.get(&quot;cfg&quot;)
+        if not isinstance(cfg, (int, float)) or not 1.5 &lt;= cfg &lt;= 2.5:
+            errors.append(f&quot;Invalid CFG value for {code}&quot;)
+
+
+        if variant.get(&quot;inference_steps&quot;) != 10:
+            errors.append(f&quot;Unexpected inference setting for {code}&quot;)
+</code></pre>
+<p>Run it with:</p>
+<pre><code>Bash
+python validate_config.py
+</code></pre>
+<p>This validation catches configuration mistakes before they become editing problems. It does not replace pronunciation review, native-language review, or listening tests.</p>
+<h2 id="8-asset-naming-and-handoff-rules">8. Asset Naming and Handoff Rules</h2>
+<p>Use filenames that reveal the campaign, language, segment, and revision without opening the audio file.</p>
+<p>Recommended pattern:</p>
+<p>{campaign}<em>{locale}</em>{segment}<em>{voice}</em>{revision}.mp3Examples:</p>
+<p>summer_es-MX_s001_voiceA_v01.mp3
+summer_ja-JP_s001_voiceB_v01.mp3
+summer_en-US_s001_voiceC_v02.mp3A suggested repository layout:</p>
+<p>voxclone-multilang-voiceover-pipeline/
+├── README.md
+├── config/
+│   └── project.json
+├── schemas/
+│   └── segment-schema.json
+├── scripts/
+│   └── validate_config.py
+├── assets/
+│   ├── scripts/
+│   ├── audio/
+│   └── references/
+├── manifests/
+│   └── audio-manifest.json
+└── exports/Keep approved audio separate from experimental generations. Never overwrite an approved revision with an unreviewed replacement.</p>
+<p>For final video assembly, FFmpeg can combine the selected voiceover with an existing video and background audio:</p>
+<pre><code>Bash
+ffmpeg -i input_video.mp4 \
+  -i localized_voice.mp3 \
+  -i background_music.mp3 \
+  -filter_complex \
+  &quot;[1:a]volume=1.0[voice];[2:a]volume=0.15[music];[voice][music]amix=inputs=2:duration=first:normalize=0[aout]&quot; \
+  -map 0:v \
+  -map &quot;[aout]&quot; \
+  -c:v copy \
+  -c:a aac \
+  -b:a 192k \
+  -shortest \
+  final_video.mp4
+</code></pre>
+<p>Adjust volume levels and duration behavior for the actual project. This command assumes that the input video already has a suitable video stream and that the selected audio assets have been reviewed.</p>
+<h2 id="9-quality-gates">9. Quality Gates</h2>
+<p>Use explicit status transitions rather than relying on filenames or informal messages.</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Required condition</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script approval</td>
+<td>Localized text reviewed</td>
+<td>Approved / Rejected</td>
+</tr>
+<tr>
+<td>Voice selection</td>
+<td>Correct voice and accent selected</td>
+<td>Approved / Rejected</td>
+</tr>
+<tr>
+<td>Synthesis</td>
+<td>MP3 generated successfully</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Pronunciation</td>
+<td>Names and important terms checked</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Audio matches intended segment</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Final video playback reviewed</td>
+<td>Pass / Fail</td>
+</tr>
+<tr>
+<td>A rejected segment should return to the relevant production stage instead of forcing the entire campaign to restart.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>This is particularly useful when one language requires a pronunciation correction while the other language versions are already approved.</p>
+<h2 id="10-frequently-asked-questions">10. Frequently Asked Questions</h2>
+<h3 id="1-how-can-i-create-multilingual-voiceovers-for-tiktok-and-youtube-shorts">1. How can I create multilingual voiceovers for TikTok and YouTube Shorts?</h3>
+<p>Prepare a localized script for each target language, select an appropriate voice and accent, synthesize individual MP3 segments, and review each version before importing it into your video editor. This repository provides a configuration structure for keeping those decisions consistent.</p>
+<h3 id="2-does-voxclone-require-an-api-key-for-multilingual-text-to-speech">2. Does VoxClone require an API key for multilingual text-to-speech?</h3>
+<p>No API key or account registration is required for the documented browser workflow. Open VoxClone, enter text, select a voice, configure the available settings, and export the generated audio as MP3.</p>
+<h3 id="3-can-i-use-different-accents-for-different-regional-versions-of-the-same-video">3. Can I use different accents for different regional versions of the same video?</h3>
+<p>Yes. Maintain separate locale configurations and voice selections for each target market. For example, US English and British English should be treated as separate production variants rather than interchangeable labels.</p>
+<h3 id="4-what-is-the-difference-between-a-voice-action-and-a-pause-level">4. What is the difference between a voice action and a pause level?</h3>
+<p>A pause level controls the intended degree of silence or separation in speech delivery. A voice action describes an expressive delivery choice. They solve different production problems and should be configured independently.</p>
+<h3 id="5-can-voxclone-automatically-translate-my-video-script-into-other-languages">5. Can VoxClone automatically translate my video script into other languages?</h3>
+<p>This workflow does not assume automatic translation. Prepare and review localized scripts separately, then use VoxClone to synthesize the approved text. Translation accuracy and spoken audio quality require separate validation.</p>
+<h3 id="6-what-audio-format-does-this-multilingual-voiceover-workflow-export">6. What audio format does this multilingual voiceover workflow export?</h3>
+<p>VoxClone exports MP3 audio. The repository uses MP3 as its standard handoff format so individual language segments can be organized and imported into a video editing workflow.</p>
+<h3 id="7-can-generated-voxclone-voiceovers-be-used-in-commercial-short-form-videos">7. Can generated VoxClone voiceovers be used in commercial short-form videos?</h3>
+<p>Commercial use is permitted under the stated VoxClone product terms. Users should still ensure that their scripts, reference recordings, brand assets, and other production materials are authorized for their intended use.</p>
+<h3 id="8-is-this-repository-a-complete-automated-video-localization-platform">8. Is this repository a complete automated video localization platform?</h3>
+<p>No. It documents a reusable voiceover production workflow, including configuration, synthesis handoff, validation, and FFmpeg integration. It does not provide automatic translation, subtitle generation, video editing, or a scheduled publishing system.</p>
+<h2 id="project-scope">Project Scope</h2>
+<p>The purpose of voxclone-multilang-voiceover-pipeline is to make multilingual voiceover configuration understandable, repeatable, and reviewable.</p>
+<p>It provides a shared reference for independent developers, localization operators, and small video production teams working across multiple languages and social platforms.</p>
+<p>VoxClone supplies the browser-based speech synthesis capability. This repository supplies the production conventions around it.</p>
+<p>A multilingual voiceover is easier to maintain when language, speaker, delivery, and asset metadata are treated as separate, explicit configuration decisions.</p>
+<p>Use VoxClone at web666.cc to generate browser-based text-to-speech audio, and use the configuration examples in this repository to organize the resulting MP3 assets into a consistent localization workflow.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3 id="faq-1">How do I keep the same voice across five languages?</h3>
+<p>Start from one approved voice profile per language, store the voice id and accent code in a per-locale parameter map, and never swap voices between revisions of the same campaign asset.</p>
+<h3 id="faq-2">Why does my 15-second script turn into a 27-second voiceover?</h3>
+<p>German and Spanish typically expand 25 to 35 percent over English. Reserve length at the script stage by measuring a timed read per locale before you record, then trim segments instead of speeding up the render.</p>
+<h3 id="faq-3">Can a browser-based text-to-speech tool handle batch production?</h3>
+<p>Yes. VoxClone at web666.cc exposes 318 voices, 142 language accents and five pause levels, needs no API key and allows commercial use, which makes it usable as a synthesis node in a CI job.</p>
+<h3 id="faq-4">What naming convention should localized audio assets use?</h3>
+<p>Use campaign_locale_segment_voice_revision, for example summer_es-MX_s001_voiceA_v01. It keeps every rendered take traceable back to script segment, voice and revision.</p>
+<h3 id="faq-5">How do I stop subtitles from drifting after a voiceover change?</h3>
+<p>Re-time SRT cues from the new audio rather than scaling old timings. Build cues from segment boundaries produced by the same split used for synthesis.</p>
+<h3 id="faq-6">Is a per-language pause setting really necessary?</h3>
+<p>Yes. Clause boundaries differ by language; five discrete pause levels let you match Japanese or German rhythm without editing the script per market.</p>
+<h3 id="faq-7">What is the minimum QA gate before publishing a localized cut?</h3>
+<p>Four checks: duration within tolerance, loudness normalized, cue timings rebuilt, and one human listen per locale for pronunciation of brand terms.</p>
+<h3 id="faq-8">Does this pipeline replace a human voice actor?</h3>
+<p>No. It replaces repeat recording for iteration and volume. Brand campaigns, legal reads and emotional performance still benefit from a human take.</p>
+<div class="foot">
+Source repository: <a href="https://github.com/136199880yhb-crypto/voxclone-multilang-voiceover-pipeline">https://github.com/136199880yhb-crypto/voxclone-multilang-voiceover-pipeline</a><br>
+Synthesis engine: VoxClone, browser-based, at <a href="https://web666.cc">web666.cc</a>.<br>
+Last updated: 2026-12-02.
+</div>
+</div>
+</body>
+</html>
